@@ -82,3 +82,61 @@ jobs:
           name: playwright-test-results
           path: frontend/test-results/
           retention-days: 30
+
+  repo-e2e:
+    name: Repo E2E (e2e/ specs)
+    runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            backend/pnpm-lock.yaml
+            frontend/pnpm-lock.yaml
+
+      # The e2e/ playwright config auto-starts the backend and frontend as
+      # webServers (e2e/playwright.config.ts), so both need deps installed.
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      # e2e/ is npm-managed (self-contained; it ignores the parent pnpm
+      # workspace), so install via its own package-lock.json.
+      - name: Install e2e dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: e2e
+        run: npx playwright install --with-deps
+
+      - name: Run repo E2E tests
+        working-directory: e2e
+        run: npm test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repo-playwright-report
+          path: e2e/playwright-report/
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: repo-playwright-test-results
+          path: e2e/test-results/
+          retention-days: 30

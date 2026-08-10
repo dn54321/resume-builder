@@ -41,7 +41,7 @@ pnpm format             # Prettier format
 pnpm test               # Unit tests
 pnpm test:watch         # Unit tests in watch mode
 pnpm test:cov           # Unit tests + coverage
-pnpm test:e2e           # End-to-end tests
+pnpm test:integration   # E2E tests (Jest + supertest)
 ```
 
 ## Project Structure
@@ -77,7 +77,7 @@ pnpm test:cov       # With coverage (90% threshold enforced)
 ### E2E Tests
 
 ```bash
-pnpm test:e2e       # SuperTest against in-memory app instance
+pnpm test:integration   # SuperTest against in-memory app instance
 ```
 
 E2E tests use a SQLite test database (`prisma/test.db`) and a mocked Prisma client. No external services are required.

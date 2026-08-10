@@ -13,12 +13,13 @@ Use this skill when:
 - You've changed API routes, auth flow, or form submissions (backend e2e)
 - You've changed page layouts, navigation, form inputs, or user flows (frontend e2e)
 - You've changed shared components used across multiple pages
+- You've changed full-stack flows spanning backend + frontend (login, signup, autosave, session persistence — use the `e2e/` specs)
 - The pre-push hooks pass but you want integration verification
 
 ## Backend E2E
 
 ```bash
-cd backend && pnpm test:e2e
+cd backend && pnpm test:integration
 ```
 
 Requires a running database. If no database is available, skip and note in `pr-body.md`.
@@ -35,7 +36,27 @@ npx playwright install chromium --with-deps 2>/dev/null || true
 pnpm build-only
 
 # Run e2e tests
-pnpm test:e2e
+pnpm test:integration
+```
+
+## Repo-level E2E (e2e/ specs)
+
+Cross-cutting user flows live in `e2e/specs/` (login, signup, dashboard,
+autosave, dark mode, PDF export, session persistence). These are NOT covered by
+the backend/frontend `pnpm test:integration` suites — the `e2e/` package is
+npm-managed and self-contained (npm ignores the parent `~/projects` pnpm
+workspace, so it always installs locally).
+
+```bash
+cd e2e
+
+# One-time setup: install playwright + browsers
+npm install
+npx playwright install chromium --with-deps 2>/dev/null || true
+
+# Run the full suite — the config auto-starts the backend (port 3000, or
+# $AGENT_PORT) and frontend (port +1) as webServers with its own test DB.
+npm test
 ```
 
 ## If tests fail

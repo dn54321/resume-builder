@@ -31,7 +31,7 @@ pnpm dev              # Start Vite dev server with HMR
 pnpm build            # Type-check + production build
 pnpm preview          # Preview production build locally
 pnpm test:unit        # Run unit tests with Vitest
-pnpm test:e2e         # Run E2E tests with Playwright
+pnpm test:integration  # Run E2E tests with Playwright
 pnpm type-check       # Run vue-tsc type checking
 pnpm lint             # Run oxlint + ESLint with auto-fix
 pnpm format           # Format source with oxfmt
@@ -86,7 +86,7 @@ Tests are co-located in `__tests__/` directories. Components are mounted with `@
 
 ```bash
 npx playwright install --with-deps   # First run only
-pnpm test:e2e                        # Playwright across Chromium, Firefox, WebKit
+pnpm test:integration                  # Playwright across Chromium, Firefox, WebKit
 ```
 
 Playwright spins its own Vite preview server on port 4173 in CI. Locally it reuses your existing dev server on port 5173.

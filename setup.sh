@@ -273,6 +273,14 @@ for dir in "${SCAN_DIRS[@]}"; do
     if [[ "$template" == *"/node_modules/"* ]]; then
       continue
     fi
+    # Skip the ROOT .env.template only — the root .env was removed as unused
+    # (2026-08-10): Atlas secrets come from .env.agent, containers from
+    # .env.docker, app config from backend/.env + frontend/.env. Without this
+    # skip, setup.sh would recreate .env on every run. Match the exact root
+    # path — backend/.env.template and frontend/.env.template are still synced.
+    if [[ "$template" == "./.env.template" ]]; then
+      continue
+    fi
     sync_template "$template"
     found_any=1
   done < <(find "$dir" -maxdepth 1 -name "*.template" -type f -print0 2>/dev/null || true)

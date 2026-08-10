@@ -167,13 +167,13 @@ keys.
 # Backend
 cd backend
 pnpm test          # Unit tests
-pnpm test:e2e      # E2E tests (Jest + supertest)
+pnpm test:integration  # E2E tests (Jest + supertest)
 pnpm test:cov      # Coverage (90% threshold)
 
 # Frontend
 cd frontend
 pnpm test:unit     # Unit tests (Vitest)
-pnpm test:e2e      # E2E tests (Playwright)
+pnpm test:integration  # E2E tests (Playwright)
 ```
 
 ## CI/CD

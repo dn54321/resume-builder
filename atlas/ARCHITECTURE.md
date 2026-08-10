@@ -11,13 +11,13 @@ fully configurable per deployment.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│                          atlas.sh (launcher)                          │
-│   Reads atlas.config.yaml, creates tmux layout, starts orchestrator   │
+│                          atlas.sh (launcher)                         │
+│   Reads atlas.config.yaml, creates tmux layout, starts orchestrator  │
 └──────────────┬───────────────────────────────────┬───────────────────┘
                │                                   │
-    ┌──────────▼──────────┐              ┌─────────▼──────────────┐
+    ┌──────────▼───────────┐              ┌─────────▼──────────────┐
     │    orchestrator      │              │  boss agent            │
-    │    (background)      │◄─intercom──►│  (interactive pi)      │
+    │    (background)      │◄─intercom──► │  (interactive pi)      │
     │                      │              │                        │
     │  • scheduler         │              │  /set-interval <key>   │
     │  • graph builder     │              │    <seconds>           │
@@ -28,18 +28,18 @@ fully configurable per deployment.
     └──────────┬───────────┘              └────────────────────────┘
                │
     ┌──────────▼──────────────────────────────────────────────────┐
-    │                    agent pool (up to max_workers)             │
-    │                                                              │
+    │                    agent pool (up to max_workers)           │
+    │                                                             │
     │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────────┐  │
     │  │ worker-1 │  │ worker-2 │  │ worker-3 │  │ (reviewer)  │  │
     │  │ pi -s    │  │ pi -s    │  │ pi -s    │  │  pi -s      │  │
     │  │ <prompt> │  │ <prompt> │  │ <prompt> │  │  <prompt>   │  │
     │  └──────────┘  └──────────┘  └──────────┘  └─────────────┘  │
-    │                                                              │
-    │  All agents are interactive pi sessions.                     │
-    │  They register via intercom, receive TASK messages,          │
-    │  send STATUS updates, and go IDLE when finished.             │
-    └──────────────────────────────────────────────────────────────┘
+    │                                                             │
+    │  All agents are interactive pi sessions.                    │
+    │  They register via intercom, receive TASK messages,         │
+    │  send STATUS updates, and go IDLE when finished.            │
+    └─────────────────────────────────────────────────────────────┘
 ```
 
 ---

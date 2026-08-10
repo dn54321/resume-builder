@@ -80,6 +80,27 @@ else
   echo "[pre.sh] WARNING: no backend/.env in main repo — DB-backed tests will fail"
 fi
 
+# ─── Copy .env.agent into the worktree ──────────────────────────────
+# .env.agent is gitignored (Atlas secrets: LINEAR_API_KEY, GITHUB_PAT_KEY,
+# IMGBB_API_KEY, NGROK_AUTHTOKEN), so fresh worktrees never get it. Without
+# it, atlas/integrations/github/client.ts (reads .env.agent from cwd) throws
+# "No GitHub token found" and the worker can't create PRs, scan comments, or
+# detect merge conflicts. Copy from the main repo at worker start. Use -nt to
+# refresh when the main copy is newer (e.g. a rotated PAT) — secrets stay
+# current even in long-lived worktrees.
+AGENT_ENV_SRC="${MAIN_REPO_ROOT}/.env.agent"
+AGENT_ENV_DST="${ATLAS_WORKTREE}/.env.agent"
+if [ -f "$AGENT_ENV_SRC" ]; then
+  if [ ! -f "$AGENT_ENV_DST" ] || [ "$AGENT_ENV_SRC" -nt "$AGENT_ENV_DST" ]; then
+    cp "$AGENT_ENV_SRC" "$AGENT_ENV_DST"
+    echo "[pre.sh] Copied/refreshed .env.agent → worktree (Atlas secrets)"
+  else
+    echo "[pre.sh] .env.agent up to date in worktree"
+  fi
+else
+  echo "[pre.sh] WARNING: no .env.agent in main repo — Linear/GitHub/imgbb tokens unavailable"
+fi
+
 # ─── Apply migrations to the worktree DB (SAFE — no snapshot copy) ───
 # ⚠️ DO NOT copy the main repo's dev.db into worktrees. The only real dev DB
 # is the Docker volume at backend/prisma/db/dev.db (docker-compose maps

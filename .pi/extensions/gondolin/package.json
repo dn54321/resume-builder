@@ -1,0 +1,13 @@
+{
+  "name": "pi-gondolin",
+  "version": "1.0.0",
+  "description": "Run pi's read/write/edit/bash tools inside a Gondolin micro-VM sandbox",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@earendil-works/gondolin": "^0.12.0"
+  },
+  "pi": {
+    "extensions": ["./index.ts"]
+  }
+}
